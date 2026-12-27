@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="떨어지면 탈락! 튀어나오고 사라지는 돌벽 위에서 끝까지 버티는 2인용 파티 게임. PC 브라우저에서 바로 플레이하세요.">
+<meta property="og:title" content="우주의 돌벽 대소동">
+<meta property="og:description" content="떨어지면 탈락! 튀어나오고 사라지는 돌벽 위에서 끝까지 버티는 2인용 파티 게임. PC 브라우저에서 바로 플레이하세요.">
+<title>우주의 돌벽 대소동</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden>
+  <div id="cards"></div>
+  <div id="timer"><span>45</span></div>
+  <div id="ff" hidden>▶▶ 빨리 감기</div>
+</div>
+<div id="big"></div>
+
+<section id="title" class="screen">
+  <h1>우주의 돌벽 대소동</h1>
+  <p class="rule"><b class="w">하얀 눈</b> 블록은 안전한 발판이 되고, <b class="r">빨간 눈</b> 블록은 곧 밀어내거나 사라져요.<br>45초 동안 떨어지지 말고 버티세요. 먼저 별 3개를 모으면 승리!</p>
+  <div class="keys">
+    <div class="p1"><h2>1P 우주</h2><div class="pad"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><p>점프 <kbd>Space</kbd></p></div>
+    <div class="p2"><h2>2P 아빠</h2><div class="pad"><kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div><p>점프 <kbd>오른쪽 Shift</kbd></p></div>
+  </div>
+  <div class="opts">
+    <div class="seg" id="optHumans"><button data-v="1">1인</button><button data-v="2" class="on">2인</button></div>
+    <div class="seg" id="optCpu"><button data-v="0">컴퓨터 없음</button><button data-v="1">컴퓨터 1</button><button data-v="2" class="on">컴퓨터 2</button></div>
+  </div>
+  <p class="pc-note">키보드가 필요해서 PC에서만 플레이할 수 있어요</p>
+  <button class="go" id="start">시작하기 (Enter)</button>
+  <p class="tip">상대 머리를 밟으면 잠깐 기절해요 · Esc 일시정지 · M 소리</p>
+</section>
+
+<section id="pause" class="screen" hidden>
+  <h1>일시정지</h1>
+  <button class="go" id="resume">계속하기 (Enter)</button>
+  <button class="sub" id="quit">처음 화면으로</button>
+</section>
+
+<section id="result" class="screen" hidden>
+  <h1 id="resTitle"></h1>
+  <div id="resList"></div>
+  <button class="go" id="next">다음 (Enter)</button>
+  <button class="sub" id="quit2">처음 화면으로</button>
+</section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
